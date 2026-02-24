@@ -1,0 +1,129 @@
+.itemRow {
+    display: grid;
+    align-items: end;
+    grid-template-columns: 1fr 1fr;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.itemRow > div > * {
+    padding: 7px;
+}
+
+.itemMain {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 29px;
+}
+
+.itemMeta {
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    gap: 14px;
+}
+
+.index {
+    color: #f08f2f;
+    font-weight: 700;
+    font-size: 20px;
+    width: 40px;
+    border-right: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.nameButton {
+    border: none;
+    background: transparent;
+    color: #2f4354;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0;
+}
+
+.nameButton:hover {
+    color: #f08f2f;
+}
+
+.price {
+    color: #3f5668;
+    white-space: nowrap;
+}
+
+.rowActions {
+    display: flex;
+    gap: 8px;
+    justify-content: right;
+    opacity: 0;
+    transition: 0.2s;
+}
+
+.itemRow:hover .rowActions {
+    opacity: 1;
+    transition: 0.2s;
+}
+
+.actionIconButton {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #8e99a5;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease;
+}
+
+.actionIcon {
+    width: 23px;
+    height: 23px;
+}
+
+.editActionButton {
+    position: relative;
+}
+
+.editActionButton::before {
+    content: '';
+    width: 1px;
+    height: 100%;
+    border-right: 1px solid var(--border-color);
+    position: absolute;
+    right: -5px;
+    top: 0;
+}
+
+.editActionButton:hover:not(:disabled) {
+    color: #111111;
+}
+
+.deleteActionButton:hover:not(:disabled) {
+    color: #cf3d32;
+}
+
+.actionIconButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+    .itemRow {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .rowActions {
+        width: 100%;
+    }
+
+    .itemMeta {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

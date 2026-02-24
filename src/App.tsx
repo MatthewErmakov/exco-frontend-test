@@ -1,26 +1,19 @@
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import ProductDetails from './components/shopping-list/ProductDetails';
+import ShoppingList from './components/shopping-list/ShoppingList';
+import styles from './App.module.css';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    return (
+        <main className={styles.app}>
+            <Routes>
+                <Route path="/" element={<ShoppingList />} />
+                <Route path="/product/:id" element={<ProductDetails />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+        </main>
+    );
 }
 
 export default App;

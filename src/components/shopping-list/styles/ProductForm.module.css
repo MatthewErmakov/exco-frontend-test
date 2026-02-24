@@ -1,0 +1,115 @@
+.backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 25, 33, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 10;
+}
+
+.form {
+    position: relative;
+    width: min(460px, 100%);
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #d7dde3;
+    box-shadow: 0 16px 48px rgba(15, 23, 42, 0.2);
+    padding: 20px;
+    display: grid;
+    gap: 10px;
+}
+
+.title {
+    margin: 0 0 8px;
+    font-size: 1.3rem;
+    color: #1c2a37;
+}
+
+.label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #364a5c;
+}
+
+.input,
+.textarea {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #b5c3d1;
+    padding: 10px 12px;
+    font-size: 0.98rem;
+    color: #1f2e3d;
+    outline: none;
+}
+
+.input:focus,
+.textarea:focus {
+    border-color: #ee8e2d;
+    box-shadow: 0 0 0 3px rgba(238, 142, 45, 0.2);
+}
+
+.textarea {
+    resize: vertical;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.closeButton,
+.saveIconButton {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.closeButton {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #8e99a5;
+}
+
+.saveIconButton {
+    color: #f08f2f;
+}
+
+.icon {
+    width: 22px;
+    height: 22px;
+}
+
+.closeButton:disabled,
+.saveIconButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.error {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #c02020;
+}
